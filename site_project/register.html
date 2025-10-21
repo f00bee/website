@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Регистрация — Подать объявление</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="assets/BACKGROUND_POST.svg">
+  <link rel="stylesheet" href="styles/style.css">
+</head>
+<body class="post-page">
+  <header class="site-header small">
+    <div class="container header-inner">
+      <div class="brand">
+        <img src="assets/logo.svg" alt="logo" class="logo">
+      </div>
+      <nav class="top-nav">
+        <a href="index.html">Главная</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="post-hero">
+      <div class="post-bg"></div>
+      <div class="container post-inner">
+        <h1>Страница: Девушка с тюльпанами</h1>
+        <p>Статическая страница для подачи объявления. Здесь находится кнопка открытия попапа регистрации.</p>
+        <button id="openReg" class="primary">Зарегистрироваться</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Registration popup -->
+  <div id="regPopup" class="reg-popup" hidden>
+    <div class="reg-inner">
+      <button id="regClose" class="close" aria-label="close">✖</button>
+      <h3>Зарегистрироваться</h3>
+      <form id="regForm">
+        <input id="fio" placeholder="ФИО" autocomplete="off">
+        <input id="email" placeholder="Email" autocomplete="off">
+        <input id="company" placeholder="Название компании" autocomplete="off">
+        <input id="inn" placeholder="ИНН" autocomplete="off">
+        <input id="phone" placeholder="Телефон" autocomplete="off">
+        <div class="reg-actions">
+          <button type="button" id="regSubmit" class="primary">Зарегистрироваться</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

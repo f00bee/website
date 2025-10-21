@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Главная — Статическая вёрстка</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="assets/BACKGROUND_MAIN.svg">
+  <link rel="stylesheet" href="styles/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <img src="assets/logo.svg" alt="logo" class="logo">
+        <div class="role-switch">
+          <button id="candidateBtn" class="role active">Я соискатель</button>
+          <button id="employerBtn" class="role">Я работодатель</button>
+        </div>
+      </div>
+      <nav class="top-nav">
+        <a href="#" id="regionLink">Нижегородская область</a>
+        <a href="#" id="changeRegion">Изменить регион</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="hero">
+      <div class="hero-bg"></div>
+      <div class="container hero-inner">
+        <div class="searchbar">
+          <div class="select">
+            <select id="mainSelect" aria-label="Тип поиска">
+              <option value="vacancies">Вакансии</option>
+              <option value="resumes">Резюме</option>
+              <option value="companies">Компании</option>
+            </select>
+            <svg class="arrow" width="18" height="18" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="search">
+            <input id="searchInput" placeholder="Поиск вакансий" autocomplete="off">
+            <button class="icon" id="searchIcon" aria-label="search">🔍</button>
+            <div class="suggestions" id="suggestions" hidden>
+              <div class="list" id="suggestList"></div>
+            </div>
+          </div>
+          <label class="chk"><input type="checkbox" id="onlyActive"> Только с активными вакансиями</label>
+        </div>
+      </div>
+    </section>
+
+    <section class="container content">
+      <button id="postAd" class="primary" title="Подать объявление" onclick="window.open('register.html','_blank')">Подать объявление</button>
+    </section>
+  </main>
+
+  <div class="cookie" id="cookieBar" role="status">
+    <div class="cookie-text">Мы используем файлы cookie, чтобы обеспечивать правильную работу нашего веб-сайта и анализировать сетевой трафик.</div>
+    <div class="cookie-actions">
+      <button id="cookieOk" class="secondary">Понятно</button>
+    </div>
+  </div>
+
+  <!-- Region popup -->
+  <div class="overlay" id="regionOverlay" aria-hidden="true">
+    <div class="popup" role="dialog" aria-modal="true">
+      <div class="popup-header">
+        <input id="regionSearch" placeholder="Поиск региона">
+        <button id="regionClose" aria-label="close">✖</button>
+      </div>
+      <div class="list" id="regionList"></div>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
